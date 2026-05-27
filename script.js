@@ -1,3 +1,5 @@
+const popup = document.getElementById("popup");
+const closePopup = document.getElementById("closePopup");
 const email = document.getElementById("email");
 const emailMessage = document.getElementById("emailMessage");
 const strengthBar = document.getElementById("strengthBar");
@@ -14,8 +16,6 @@ const strengthMessage = document.getElementById("strengthMessage");
 const confirmMessage = document.getElementById("confirmMessage");
 const successMessage = document.getElementById("successMessage");
 const form = document.getElementById("registerForm");
-const modal = document.getElementById("successModal");
-const closeModal = document.getElementById("closeModal");
 username.addEventListener("input", () => {
     if(username.value.length < 3){
         userMessage.textContent = "Username must be at least 3 characters";
@@ -132,13 +132,13 @@ form.addEventListener("submit", (event) => {
     if(password.value === confirmPassword.value &&
        password.value.length >= 6 &&
        username.value.length >= 3){
-       modal.style.display = "flex";
+     popup.style.display = "flex";
     }
     else{
-        successMessage.textContent = "Please fix the errors first!";
+        popup.style.display = "flex";
         successMessage.style.color = "red";
     }
 });
-closeModal.addEventListener("click", () => {
-    modal.style.display = "none";
+closePopup.addEventListener("click", () => {
+    popup.style.display = "none";
 });
